@@ -12,7 +12,16 @@ authors = ["Ivan Molodetskikh <yalterz@gmail.com>"]
 license = "GPL-3.0-or-later"
 edition = "2021"
 repository = "https://github.com/niri-wm/niri"
-rust-version = "1.87"
+rust-version = "1.88"
+
+[workspace.lints.clippy]
+new_without_default = "allow"
+collapsible_match = "allow"
+needless_bool = "allow"
+
+# Silence, Clippy
+# A Smithay user is talking
+too_many_arguments = "allow"
 
 [workspace.dependencies]
 anyhow = "1.0.104"
@@ -28,13 +37,13 @@ tracy-client = { version = "0.18.5", default-features = false }
 [workspace.dependencies.smithay]
 # version = "0.4.1"
 git = "https://github.com/NikoMalik/smithay.git"
-rev = "09ca43e4fc74278a8c0ef6606e665f972152547d"
+rev = "6deb483ef1ed3c1a8167a3b5a4fda3c7ef225317"
 default-features = false
 
 [workspace.dependencies.smithay-drm-extras]
 # version = "0.1.0"
 git = "https://github.com/NikoMalik/smithay.git"# path = "../smithay/smithay-drm-extras
-rev = "09ca43e4fc74278a8c0ef6606e665f972152547d"
+rev = "6deb483ef1ed3c1a8167a3b5a4fda3c7ef225317"
 
 [package]
 name = "niri"
@@ -56,7 +65,8 @@ anyhow.workspace = true
 arrayvec = "0.7.8"
 smallvec = "1.11"
 async-channel = "2.5.0"
-async-io = { version = "2.6.0", optional = true }
+async-io = "2.6.0"
+async-process = "2.5.0"
 atomic = "0.6.1"
 bitflags.workspace = true
 bytemuck = { version = "1.25.2", features = ["derive"] }
@@ -133,7 +143,7 @@ pkg-config = "0.3"
 [features]
 default = ["dbus", "systemd", "xdp-gnome-screencast"]
 # Enables D-Bus support (serve various freedesktop and GNOME interfaces, accessibility tree, power button handling).
-dbus = ["dep:zbus", "dep:async-io", "dep:accesskit", "dep:accesskit_unix"]
+dbus = ["dep:zbus", "dep:accesskit", "dep:accesskit_unix"]
 # Enables systemd integration (global environment, apps in transient scopes).
 systemd = ["dbus"]
 # Enables screencasting support through xdg-desktop-portal-gnome.
@@ -147,9 +157,8 @@ profile-with-tracy-allocations = ["profile-with-tracy"]
 # Enables dinit integration (global environment).
 dinit = []
 
-[lints.clippy]
-new_without_default = "allow"
-collapsible_match = "allow"
+[lints]
+workspace = true
 
 
 [profile.release]

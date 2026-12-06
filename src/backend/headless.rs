@@ -150,7 +150,9 @@ impl Headless {
             RedrawState::WaitingForFrameCompletion { .. } => unreachable!(),
             RedrawState::WaitingForRenderDeadline(_) => unreachable!(),
             RedrawState::WaitingForEstimatedVBlank(_) => unreachable!(),
-            RedrawState::WaitingForEstimatedVBlankAndQueued(_) => unreachable!(),
+            RedrawState::WaitingForEstimatedVBlankAndQueued(token) => {
+                niri.event_loop.remove(token);
+            }
         }
 
         output_state.frame_callback_sequence = output_state.frame_callback_sequence.wrapping_add(1);
